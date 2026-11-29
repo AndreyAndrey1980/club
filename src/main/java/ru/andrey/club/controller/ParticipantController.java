@@ -24,6 +24,7 @@ public class ParticipantController {
                 participantDto.firstName(),
                 participantDto.lastName()
         );
+
         return ResponseEntity.ok(created);
     }
 
@@ -41,5 +42,19 @@ public class ParticipantController {
     public ResponseEntity<Void> deleteParticipant(@PathVariable UUID id) {
         participantService.deleteParticipant(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ParticipantDto> updateParticipant(
+            @PathVariable UUID id,
+            @RequestBody ParticipantDto participantDto
+    ) {
+        ParticipantDto updated = participantService.updateParticipant(
+                id,
+                participantDto.firstName(),
+                participantDto.lastName()
+        );
+
+        return ResponseEntity.ok(updated);
     }
 }

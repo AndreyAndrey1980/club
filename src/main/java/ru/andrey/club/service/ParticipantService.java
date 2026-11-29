@@ -1,6 +1,8 @@
 package ru.andrey.club.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import ru.andrey.club.dto.ParticipantDto;
 import ru.andrey.club.entity.Participant;
 import ru.andrey.club.repository.ParticipantRepository;
@@ -22,7 +24,9 @@ public class ParticipantService {
         Participant participant = new Participant();
         participant.setFirstName(firstName);
         participant.setLastName(lastName);
+
         Participant saved = participantRepository.save(participant);
+
         return toDto(saved);
     }
 
@@ -34,12 +38,31 @@ public class ParticipantService {
 
     public ParticipantDto getParticipantById(UUID id) {
         Participant participant = participantRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Participant not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Participant not found"
+                ));
+
         return toDto(participant);
     }
 
     public void deleteParticipant(UUID id) {
         participantRepository.deleteById(id);
+    }
+
+    public ParticipantDto updateParticipant(UUID id, String firstName, String lastName) {
+        Participant participant = participantRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Participant not found"
+                ));
+
+        participant.setFirstName(firstName);
+        participant.setLastName(lastName);
+
+        Participant updated = participantRepository.save(participant);
+
+        return toDto(updated);
     }
 
     private ParticipantDto toDto(Participant participant) {

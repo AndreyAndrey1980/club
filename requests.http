@@ -24,3 +24,18 @@ GET http://localhost:8080/api/qrcodes/16b5f47b-bc49-4944-a3ec-2ecd364a2a07
 
 ### 7. Удалить QR-код
 DELETE http://localhost:8080/api/qrcodes/16b5f47b-bc49-4944-a3ec-2ecd364a2a07
+
+### 8. Обновить участника
+PUT http://localhost:8080/api/participants/d19b69ad-e291-4b56-9837-62a14ddabea2
+Content-Type: application/json
+
+{
+  "firstName": "Алексей",
+  "lastName": "Сидоров"
+}
+
+### 9. Проверить обновлённого участника
+GET http://localhost:8080/api/participants/d19b69ad-e291-4b56-9837-62a14ddabea2
+
+### 10. Проверить ошибку: участник не найден
+GET http://localhost:8080/api/participants/11111111-1111-1111-1111-111111111111

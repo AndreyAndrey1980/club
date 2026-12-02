@@ -34,6 +34,15 @@ public class QrCodeController {
         return ResponseEntity.ok(qrCodeService.getQrCodeById(id));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<QrCodeDto> updateQrCode(
+            @PathVariable UUID id,
+            @RequestBody QrCodeDto request
+    ) {
+        QrCodeDto updatedQrCode = qrCodeService.updateQrCode(id, request);
+        return ResponseEntity.ok(updatedQrCode);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteQrCode(@PathVariable UUID id) {
         qrCodeService.deleteQrCode(id);

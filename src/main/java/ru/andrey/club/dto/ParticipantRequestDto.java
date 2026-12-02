@@ -1,9 +1,6 @@
 package ru.andrey.club.dto;
 
-import java.util.UUID;
-
-public record ParticipantDto(
-        UUID id,
+public record ParticipantRequestDto(
         String firstName,
         String lastName
 ) {}

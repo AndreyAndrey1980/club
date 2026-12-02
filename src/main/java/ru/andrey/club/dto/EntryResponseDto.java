@@ -6,5 +6,5 @@ public record EntryResponseDto(
         String message,
         String firstName,
         String lastName,
-        UUID newQrCode
+        UUID participantId
 ) {}

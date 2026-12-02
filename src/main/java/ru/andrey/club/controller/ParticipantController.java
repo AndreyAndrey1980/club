@@ -2,7 +2,8 @@ package ru.andrey.club.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.andrey.club.dto.ParticipantDto;
+import ru.andrey.club.dto.ParticipantRequestDto;
+import ru.andrey.club.dto.ParticipantResponseDto;
 import ru.andrey.club.service.ParticipantService;
 
 import java.util.List;
@@ -14,27 +15,26 @@ public class ParticipantController {
 
     private final ParticipantService participantService;
 
-    public ParticipantController(ParticipantService participantService) {
+    public ParticipantController(ParticipantService participantService)  {
         this.participantService = participantService;
     }
 
     @PostMapping
-    public ResponseEntity<ParticipantDto> createParticipant(@RequestBody ParticipantDto participantDto) {
-        ParticipantDto created = participantService.createParticipant(
-                participantDto.firstName(),
-                participantDto.lastName()
-        );
+    public ResponseEntity<ParticipantResponseDto> createParticipant(
+            @RequestBody ParticipantRequestDto request
+    ) {
+        ParticipantResponseDto created = participantService.createParticipant(request);
 
         return ResponseEntity.ok(created);
     }
 
     @GetMapping
-    public ResponseEntity<List<ParticipantDto>> getAllParticipants() {
+    public ResponseEntity<List<ParticipantResponseDto>> getAllParticipants() {
         return ResponseEntity.ok(participantService.getAllParticipants());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ParticipantDto> getParticipantById(@PathVariable UUID id) {
+    public ResponseEntity<ParticipantResponseDto> getParticipantById(@PathVariable UUID id) {
         return ResponseEntity.ok(participantService.getParticipantById(id));
     }
 
@@ -45,15 +45,11 @@ public class ParticipantController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ParticipantDto> updateParticipant(
+    public ResponseEntity<ParticipantResponseDto> updateParticipant(
             @PathVariable UUID id,
-            @RequestBody ParticipantDto participantDto
+            @RequestBody ParticipantRequestDto request
     ) {
-        ParticipantDto updated = participantService.updateParticipant(
-                id,
-                participantDto.firstName(),
-                participantDto.lastName()
-        );
+        ParticipantResponseDto updated = participantService.updateParticipant(id, request);
 
         return ResponseEntity.ok(updated);
     }
